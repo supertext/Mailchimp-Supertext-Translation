@@ -33,7 +33,7 @@ export function resolveLocale(...candidates: (string | null | undefined)[]): Loc
 /** The `lang` query parameter, the language cookie, then Accept-Language. */
 export function localeFromRequest(request: Request): Locale {
   const param = new URL(request.url).searchParams.get('lang');
-  const cookie = /(?:^|;\s*)st_locale=([a-z]{2})/.exec(request.headers.get('cookie') ?? '')?.[1];
+  const cookie = /(?:^|;\s*)(?:__Host-)?st_locale=([a-z]{2})/.exec(request.headers.get('cookie') ?? '')?.[1];
   const accepted = (request.headers.get('accept-language') ?? '').split(',').map((part) => part.split(';')[0]);
   return resolveLocale(param, cookie, ...accepted);
 }

@@ -6,6 +6,7 @@ All notable changes to Supertext Translation for Mailchimp.
 
 ### Security
 
+- Security: over HTTPS the cookies are named `__Host-st_session`, `__Host-st_locale` and `__Secure-st_oauth_state`, so the browser enforces Secure, the path and no other domain (OWASP ASVS); after the update everyone signs in once more and the interface language is chosen again. Log out and Disconnect clear what the browser cached and stored for the app (`Clear-Site-Data`).
 - Security: `/.well-known/security.txt` says where to report a vulnerability (RFC 9116).
 - Security: what the Content-Security-Policy blocks in a browser is reported to Supertext Plugin Health (*CSP reports*), so a page broken by the policy shows up the same day.
 - Every cookie (session, OAuth state, interface language) is set and deleted with `HttpOnly` and `SameSite=Lax`; pages send a strict Content-Security-Policy, a `Permissions-Policy`, `Cache-Control: no-cache, private` and, over HTTPS, HSTS; stored secrets only accept full-length authentication tags; the container no longer runs as root. Found by the new security scans (Semgrep and OWASP ZAP, weekly and on every code change).

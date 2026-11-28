@@ -21,7 +21,7 @@ describe('security headers and cookies', () => {
   it('sets the interface language cookie HttpOnly and SameSite', async () => {
     const env = setup();
     const cookie = (await env.request('/?lang=de')).headers.get('set-cookie') ?? '';
-    expect(cookie).toContain('st_locale=de');
+    expect(cookie).toMatch(/^__Host-st_locale=de/);
     expect(cookie).toContain('HttpOnly');
     expect(cookie).toContain('SameSite=Lax');
   });

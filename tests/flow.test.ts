@@ -454,6 +454,7 @@ describe('disconnecting', () => {
       body: new URLSearchParams({ csrf }).toString(),
     });
     expect(response.headers.get('location')).toBe('/?disconnected=1');
+    expect(response.headers.get('clear-site-data')).toBe('"cache", "storage"');
     expect(await env.store.getAccount(ACCOUNT_ID)).toBeUndefined();
     expect([...env.mailchimp.folders.values()].map((folder) => folder.name)).toEqual(['Seasonal']);
     expect(await (await env.request('/?disconnected=1')).text()).toContain('Mailchimp is disconnected.');

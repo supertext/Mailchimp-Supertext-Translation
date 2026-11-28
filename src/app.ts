@@ -105,6 +105,11 @@ export function createApp(deps: AppDeps) {
   const onRequest = (account: Account) => void reporting.inBackground(account, 'onRequest');
   const hasKey = (account: Account) => Boolean(account.apiKey || serverApiKey(config, account.accountId));
   const secure = config.appUrl.startsWith('https://');
+  // Over HTTPS the cookie names carry the browser-enforced prefixes (OWASP ASVS V3.3.1): __Host- (Secure,
+  // Path=/, no Domain) for the session and language cookies, __Secure- for the OAuth state cookie (Path=/oauth).
+  const sessionCookieName = secure ? `__Host-${SESSION_COOKIE}` : SESSION_COOKIE;
+  const stateCookieName = secure ? `__Secure-${STATE_COOKIE}` : STATE_COOKIE;
+  const localeCookieName = secure ? '__Host-st_locale' : 'st_locale';
   // Every cookie: not readable by scripts, not sent on cross-site requests, HTTPS only when the app is.
   const sessionCookieOptions = { path: '/', httpOnly: true, sameSite: 'Lax', secure } as const;
   const stateCookieOptions = { path: '/oauth', httpOnly: true, sameSite: 'Lax', secure } as const;
@@ -137,7 +142,7 @@ export function createApp(deps: AppDeps) {
   app.use('*', async (c, next) => {
     const lang = c.req.query('lang');
     if (lang && /^(en|de|fr|it)$/.test(lang)) {
-      setCookie(c, 'st_locale', lang, { ...localeCookieOptions, maxAge: 365 * 86400 });
+      setCookie(c, localeCookieName, lang, { ...localeCookieOptions, maxAge: 365 * 86400 });
     }
     await next();
   });
@@ -146,7 +151,7 @@ export function createApp(deps: AppDeps) {
 
   /** The connected account of this browser, if any. */
   const current = async (c: Context): Promise<{ account: Account; cookie: string } | undefined> => {
-    const cookie = getCookie(c, SESSION_COOKIE);
+    const cookie = getCookie(c, sessionCookieName);
     const session = sessions.read(cookie);
     if (!session || !cookie) return undefined;
     const account = await store.getAccount(session.accountId);
@@ -244,13 +249,13 @@ export function createApp(deps: AppDeps) {
   app.get('/oauth/start', (c) => {
     if (!configured) return c.redirect('/?error=notConfigured', 302);
     const { state, cookie } = sessions.state();
-    setCookie(c, STATE_COOKIE, cookie, { ...stateCookieOptions, maxAge: 600 });
+    setCookie(c, stateCookieName, cookie, { ...stateCookieOptions, maxAge: 600 });
     return c.redirect(authorizeUrl(oauth, state), 302);
   });
 
   app.get('/oauth/callback', async (c) => {
-    const stateCookie = getCookie(c, STATE_COOKIE);
-    deleteCookie(c, STATE_COOKIE, stateCookieOptions);
+    const stateCookie = getCookie(c, stateCookieName);
+    deleteCookie(c, stateCookieName, stateCookieOptions);
     if (c.req.query('error')) return c.redirect('/?denied=1', 302);
     const code = c.req.query('code');
     if (!code || !sessions.checkState(stateCookie, c.req.query('state'))) return c.redirect('/?error=session', 302);
@@ -269,7 +274,7 @@ export function createApp(deps: AppDeps) {
       }
       await store.saveAccount(account);
       console.log(`Supertext: Mailchimp account ${account.accountId} connected`);
-      setCookie(c, SESSION_COOKIE, sessions.create(account.accountId), { ...sessionCookieOptions, maxAge: 30 * 86400 });
+      setCookie(c, sessionCookieName, sessions.create(account.accountId), { ...sessionCookieOptions, maxAge: 30 * 86400 });
       return c.redirect(account.targets.length > 0 ? '/' : '/settings', 302);
     } catch (error) {
       console.error('Supertext: OAuth failed', error);
@@ -290,7 +295,9 @@ export function createApp(deps: AppDeps) {
       await store.deleteAccount(session.account.accountId);
       console.log(`Supertext: Mailchimp account ${session.account.accountId} disconnected; its data was deleted.`);
     }
-    deleteCookie(c, SESSION_COOKIE, sessionCookieOptions);
+    deleteCookie(c, sessionCookieName, sessionCookieOptions);
+    // The browser forgets what it cached and stored for the app (OWASP ASVS V14.3.1); the language cookie stays.
+    c.header('Clear-Site-Data', '"cache", "storage"');
     return c.redirect('/?disconnected=1', 303);
   });
 
