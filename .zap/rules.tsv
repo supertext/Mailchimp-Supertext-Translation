@@ -6,3 +6,4 @@
 10104	IGNORE	(User Agent Fuzzer) informational
 10049	IGNORE	(Non-Storable Content) informational: pages are private (Cache-Control: no-cache, private) on purpose
 90004	IGNORE	(Cross-Origin-Embedder-Policy) the app embeds nothing from other sites; no cross-origin isolation needed
+10055	IGNORE	(CSP: Notices) ZAP flags report-uri as deprecated; the policy sends report-uri and report-to on purpose (Firefox only supports report-uri). The policy itself is checked by tests/security.test.ts and Observatory
