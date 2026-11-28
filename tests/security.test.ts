@@ -26,3 +26,14 @@ describe('security headers and cookies', () => {
     expect(cookie).toContain('SameSite=Lax');
   });
 });
+
+describe('security.txt', () => {
+  it('names where to report a vulnerability, with an expiry in the future', async () => {
+    const env = setup();
+    const response = await env.app.request('/.well-known/security.txt');
+    expect(response.status).toBe(200);
+    const text = await response.text();
+    expect(text).toContain('Contact: mailto:support@supertext.com');
+    expect(Date.parse(/Expires: (\S+)/.exec(text)![1])).toBeGreaterThan(Date.now());
+  });
+});
