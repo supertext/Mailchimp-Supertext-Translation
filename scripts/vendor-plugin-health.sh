@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copies Supertext Plugin Health for TypeScript (built JavaScript and types) into vendor/supertext-plugin-health.
-# Source: https://github.com/Supertext/Commando-Center-Supertext-Translation (plugin-health/typescript).
+# Source: https://github.com/Supertext/PluginHealth-Supertext-Translation (plugin-health/typescript).
 #
 #   scripts/vendor-plugin-health.sh [commit-or-branch]                 (default: main)
 #   PLUGIN_HEALTH_DIR=/path/to/clone scripts/vendor-plugin-health.sh   (use a local clone as it is)
@@ -15,7 +15,7 @@ trap 'rm -rf "$work"' EXIT
 if [ -n "${PLUGIN_HEALTH_DIR:-}" ]; then
   src="$(cd "$PLUGIN_HEALTH_DIR" && pwd)"
 else
-  git clone -q https://github.com/Supertext/Commando-Center-Supertext-Translation "$work/center"
+  git clone -q https://github.com/Supertext/PluginHealth-Supertext-Translation "$work/center"
   git -C "$work/center" checkout -q "$ref"
   src="$work/center"
 fi
@@ -45,7 +45,7 @@ cp "$src/plugin-health/typescript/LICENSE" vendor/supertext-plugin-health/LICENS
 printf '{\n  "name": "supertext-plugin-health",\n  "version": "%s",\n  "private": true,\n  "type": "module",\n  "main": "./index.js",\n  "types": "./index.d.ts",\n  "exports": {\n    ".": { "types": "./index.d.ts", "import": "./index.js" }\n  },\n  "license": "MIT"\n}\n' "$version" > vendor/supertext-plugin-health/package.json
 printf '%s\n' "$commit" > vendor/supertext-plugin-health/COMMIT
 printf '%s\n' "$version" > vendor/supertext-plugin-health/VERSION
-printf '# Supertext Plugin Health (bundled copy)\n\nBuilt JavaScript of the TypeScript part of [Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health)\n(version reports, API key check result and reachability ping for the Supertext Commando Center),\nversion %s, commit `%s`.\n\nDon'"'"'t edit these files: fix it in Commando-Center-Supertext-Translation/plugin-health, then run `scripts/vendor-plugin-health.sh`.\n' "$version" "$commit" > vendor/supertext-plugin-health/README.md
+printf '# Supertext Plugin Health (bundled copy)\n\nBuilt JavaScript of the TypeScript part of [Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health)\n(version reports, API key check result and reachability ping for the Supertext Commando Center),\nversion %s, commit `%s`.\n\nDon'"'"'t edit these files: fix it in PluginHealth-Supertext-Translation/plugin-health, then run `scripts/vendor-plugin-health.sh`.\n' "$version" "$commit" > vendor/supertext-plugin-health/README.md
 # package-lock.json records the linked package's version: update it when that changed.
 if [ "$(node -p "require('./package-lock.json').packages['vendor/supertext-plugin-health']?.version ?? ''")" != "$version" ]; then
   npm install --package-lock-only --no-audit --no-fund --silent

@@ -1,6 +1,6 @@
 /**
  * Version reports to the Supertext Commando Center and the automatic API key check
- * (Commando-Center-Supertext-Translation → docs/DEVELOPER.md → Report protocol). The protocol is
+ * (PluginHealth-Supertext-Translation → docs/DEVELOPER.md → Report protocol). The protocol is
  * Supertext Plugin Health's (`InstallationReporter`, `supertext-plugin-health` from
  * vendor/supertext-plugin-health); the key check is the Supertext SDK's (`checkApiKey()`). This
  * file only gives them what the app knows: the connected Mailchimp account (one "installation"
