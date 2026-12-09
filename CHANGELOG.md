@@ -4,6 +4,8 @@ All notable changes to Supertext Translation for Mailchimp.
 
 ## Unreleased
 
+- Changed: Hono 5 (was 4.13.23), @hono/node-server 2.1.11, node-html-parser 9.0.17.
+
 ### Security
 
 - Security: over HTTPS the cookies are named `__Host-st_session`, `__Host-st_locale` and `__Secure-st_oauth_state`, so the browser enforces Secure, the path and no other domain (OWASP ASVS); after the update everyone signs in once more and the interface language is chosen again. Log out and Disconnect clear what the browser cached and stored for the app (`Clear-Site-Data`).

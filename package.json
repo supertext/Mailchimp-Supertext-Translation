@@ -21,9 +21,9 @@
     "docs:movie:install": "tsx tests/docs/movie-install.ts"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.9",
-    "hono": "^4.13.23",
-    "node-html-parser": "^9.0.7",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.0",
+    "node-html-parser": "^9.0.17",
     "pg": "^8.23.1",
     "supertext-plugin-health": "file:vendor/supertext-plugin-health",
     "supertext-sdk": "file:vendor/supertext-sdk"
