@@ -4,7 +4,7 @@ All notable changes to Supertext Translation for Mailchimp.
 
 ## Unreleased
 
-- Changed: Hono 5 (was 4.13.23), @hono/node-server 2.1.11, node-html-parser 9.0.17.
+- Changed: Hono 5.0.3 (was 4.13.23), @hono/node-server 2.1.13, node-html-parser 9.0.22.
 
 ### Security
 
