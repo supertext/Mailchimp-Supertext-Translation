@@ -29,7 +29,7 @@
     "supertext-sdk": "file:vendor/supertext-sdk"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
     "playwright": "1.66.0",
     "tsx": "^4.23.16",
