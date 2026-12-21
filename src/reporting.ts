@@ -29,6 +29,8 @@ import { VERSION } from './version.js';
 
 /** The GitHub repository name: the center reads the latest release from it. */
 export const PLUGIN_NAME = 'Mailchimp-Supertext-Translation';
+/** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+export const PLUGIN_SLUG = 'mailchimp-supertext-translation';
 
 /**
  * The "site URL" of an installation: the Mailchimp account the app serves. Mailchimp accounts
@@ -85,7 +87,7 @@ export class Reporting {
     return new InstallationReporter({
       enabled: this.enabled(account),
       siteUrl: siteUrl(account),
-      plugin: { name: PLUGIN_NAME, version: VERSION || '0.0.0' },
+      plugin: { name: PLUGIN_SLUG, version: VERSION || '0.0.0' },
       // Mailchimp is a hosted service without a version number of its own.
       system: { name: 'Mailchimp', version: null },
       sdkVersion: SDK_VERSION,

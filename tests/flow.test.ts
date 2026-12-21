@@ -475,7 +475,7 @@ describe('Commando Center', () => {
       schema: 1,
       event: 'installed',
       site_url: `https://admin.mailchimp.com/account/${ACCOUNT_ID}`,
-      plugin: { name: 'Mailchimp-Supertext-Translation' },
+      plugin: { name: 'mailchimp-supertext-translation' },
       system: { name: 'Mailchimp' },
       runtime: { name: 'Node.js' },
       api_key_configured: true,
