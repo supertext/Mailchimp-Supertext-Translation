@@ -160,7 +160,7 @@ jobs:
         if: failure()
         run: |
           mkdir -p e2e-debug
-          cp -r tests/e2e/artifacts e2e-debug/ 2>/dev/null || true
+          cp -R tests/e2e/artifacts e2e-debug/ 2>/dev/null || true
           cp standin-live.log e2e-debug/ 2>/dev/null || true
           docker logs app-live > e2e-debug/app-live.log 2>&1 || true
 

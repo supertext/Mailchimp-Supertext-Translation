@@ -9,6 +9,7 @@ All notable changes to Supertext Translation for Mailchimp.
 - Version reports and the ping answer name the plugin by its slug, `mailchimp-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Mailchimp-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
 
 - Changed: Hono 5.0.3 (was 4.13.23), @hono/node-server 2.1.13, node-html-parser 9.0.22.
+- Changed: Supertext SDK 0.8.3 (was 0.7.0; the app keeps using API v1, nothing changes for editors), Hono 5.0.5, TypeScript 7.1.2, Playwright 1.66.1, Node 26 base image refreshed (26.15.1).
 
 ### Security
 

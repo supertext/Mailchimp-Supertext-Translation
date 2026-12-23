@@ -67,7 +67,7 @@ export declare function read(content: string): TranslationFile[];
  * the item the file's `reference` names), one per non-blank segment in their
  * order. Markup comes from the current source only: XLIFF codes are replaced by
  * the source's tags; HTML translations may only use the source's tags,
- * attributes and comments, and safe URLs.
+ * attributes and comments, and URLs that are safe or exactly as in the source.
  */
 export declare function importTranslations(file: TranslationFile, current: readonly FileSegment[]): ImportedSegment[];
 /** The translation file helpers as one object: `TranslationFiles.exportXliff(jobs)`. */

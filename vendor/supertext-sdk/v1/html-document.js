@@ -1,10 +1,4 @@
-/**
- * Packs texts into the HTML document sent to Supertext and reads them back.
- *
- * Each segment becomes one `<div data-st-id="N">`. Supertext translates every
- * such element on its own, so a whole paragraph (with its inline formatting and
- * links) must be one segment: splitting it at formatting breaks the sentences.
- */
+import { trimAscii, withoutTags } from '../text.js';
 const HEAD = '<!DOCTYPE html>\n<html><head><meta charset="utf-8"></head><body>\n';
 const TAIL = '</body></html>\n';
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -43,9 +37,7 @@ export function decodeEntities(text) {
 }
 /** Plain text back from a translated segment: line breaks from <br>, tags removed, whitespace collapsed. */
 export function toPlainText(inner) {
-    const text = inner
-        .replace(/<br\s*\/?>/gi, '\u001e') // keep line breaks through the whitespace collapse
-        .replace(/<[^>]*>/g, '')
+    const text = withoutTags(inner.replace(/<br\s*\/?>/gi, '\u001e')) // keep line breaks through the whitespace collapse
         .replace(/[ \t\n\r\f]+/g, ' ')
         .replace(/ ?\u001e ?/g, '\n')
         .replace(/^ +| +$/g, '');
@@ -76,6 +68,7 @@ export function readSegments(html, kind) {
         const id = Number(m[2] ?? m[3] ?? m[4]);
         const contentStart = start.lastIndex;
         // Count nested elements with the same name to find the matching closing tag.
+        // nosemgrep: detect-non-literal-regexp -- the tag name is matched by START and escaped with escapeRegExp
         const tags = new RegExp(`<(/?)${escapeRegExp(tag)}(?=[\\s>/])[^>]*?(/?)>`, 'gi');
         tags.lastIndex = contentStart;
         let depth = 1;
@@ -98,7 +91,7 @@ export function readSegments(html, kind) {
         const asHtml = Number.isSafeInteger(id) ? kind(id) : null;
         if (asHtml !== null && !out.has(id)) {
             const inner = html.slice(contentStart, end);
-            out.set(id, asHtml ? inner.replace(/^[ \t\n\r\f]+|[ \t\n\r\f]+$/g, '') : toPlainText(inner));
+            out.set(id, asHtml ? trimAscii(inner) : toPlainText(inner));
         }
         start.lastIndex = after;
     }

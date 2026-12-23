@@ -499,17 +499,25 @@ function safeUrl(value) {
 function sanitizeHtml(inner, source) {
     const allowed = new Map();
     const comments = new Set();
+    // URL attribute values the source has, taken as they are: the integration's own markup (CMS
+    // placeholders such as Craft's {entry:2@1:url||https://…} included) isn't checked again.
+    const sourceUrls = new Set();
     for (const t of tokenize(source)) {
         if (t.kind === 'comment')
             comments.add(t.raw);
         else if (t.kind !== 'text') {
             const names = allowed.get(t.name) ?? new Set();
-            if (t.kind === 'start')
-                for (const [name] of t.attrs)
+            if (t.kind === 'start') {
+                for (const [name, value] of t.attrs) {
                     names.add(name);
+                    if (value !== null && (URL_ATTRIBUTES.has(name) || name === 'srcset'))
+                        sourceUrls.add(`${name}\u0000${value}`);
+                }
+            }
             allowed.set(t.name, names);
         }
     }
+    const fromSource = (name, value) => sourceUrls.has(`${name}\u0000${value}`);
     let out = '';
     for (const t of tokenize(inner)) {
         if (t.kind === 'text')
@@ -527,9 +535,11 @@ function sanitizeHtml(inner, source) {
                 for (const [name, value] of t.attrs) {
                     if (!names.has(name))
                         return null;
-                    if (value !== null && URL_ATTRIBUTES.has(name) && !safeUrl(value))
+                    if (value === null || fromSource(name, value))
+                        continue;
+                    if (URL_ATTRIBUTES.has(name) && !safeUrl(value))
                         return null;
-                    if (value !== null && name === 'srcset' && !value.split(',').every((c) => safeUrl(c.trim().split(/\s+/)[0] ?? '')))
+                    if (name === 'srcset' && !value.split(',').every((c) => safeUrl(c.trim().split(/\s+/)[0] ?? '')))
                         return null;
                 }
             }
@@ -543,7 +553,7 @@ function sanitizeHtml(inner, source) {
  * the item the file's `reference` names), one per non-blank segment in their
  * order. Markup comes from the current source only: XLIFF codes are replaced by
  * the source's tags; HTML translations may only use the source's tags,
- * attributes and comments, and safe URLs.
+ * attributes and comments, and URLs that are safe or exactly as in the source.
  */
 export function importTranslations(file, current) {
     const units = internals.get(file);

@@ -40,7 +40,8 @@ const K = new Uint32Array([
     0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
     0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
 ]);
-function sha256Hex(text) {
+/** SHA-256 of a string (UTF-8), lower-case hex. */
+export function sha256Hex(text) {
     const data = new TextEncoder().encode(text);
     const length = data.length;
     const padded = new Uint8Array((((length + 9 + 63) >> 6) << 6));

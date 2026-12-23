@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.13",
-    "hono": "^5.0.3",
+    "hono": "^5.0.5",
     "node-html-parser": "^9.0.22",
     "pg": "^8.23.1",
     "supertext-plugin-health": "file:vendor/supertext-plugin-health",
@@ -31,9 +31,9 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }

@@ -18,3 +18,5 @@ export declare function apiKeyFingerprint(apiKey: string | null | undefined): st
 export declare function apiKeyCheckFromError(error: unknown): Pick<ApiKeyCheck, 'status' | 'httpStatus' | 'errorCode'>;
 /** `2026-10-13T08:00:00Z` for a time in milliseconds. */
 export declare function isoSeconds(ms: number): string;
+/** SHA-256 of a string (UTF-8), lower-case hex. */
+export declare function sha256Hex(text: string): string;
